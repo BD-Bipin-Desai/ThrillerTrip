@@ -1,0 +1,193 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2 class="mb-4">
+    Dashboard
+</h2>
+
+<!-- Tourist Dashboard -->
+
+{% if user.profile.role == 'TOURIST' %}
+
+<div class="row mb-5">
+
+    <div class="col-md-4">
+
+        <div class="card shadow text-center p-4">
+
+            <h3>
+                {{ total_bookings }}
+            </h3>
+
+            <p>
+                Total Bookings
+            </p>
+
+        </div>
+
+    </div>
+
+</div>
+
+<div class="card shadow p-4">
+
+    <h3 class="mb-4">
+        Recent Bookings
+    </h3>
+
+    <table class="table">
+
+        <thead>
+
+            <tr>
+
+                <th>Tour</th>
+                <th>Persons</th>
+                <th>Status</th>
+
+            </tr>
+
+        </thead>
+
+        <tbody>
+
+            {% for booking in recent_bookings %}
+
+            <tr>
+
+                <td>
+                    {{ booking.tour.title }}
+                </td>
+
+                <td>
+                    {{ booking.persons }}
+                </td>
+
+                <td>
+                    {{ booking.status }}
+                </td>
+
+            </tr>
+
+            {% empty %}
+
+            <tr>
+
+                <td colspan="3">
+                    No bookings found.
+                </td>
+
+            </tr>
+
+            {% endfor %}
+
+        </tbody>
+
+    </table>
+
+</div>
+
+{% endif %}
+
+<!-- Tour Operator Dashboard -->
+
+{% if user.profile.role == 'TOUR_OPERATOR' %}
+
+<div class="row mb-5">
+
+    <div class="col-md-4">
+
+        <div class="card shadow text-center p-4">
+
+            <h3>
+                {{ total_tours }}
+            </h3>
+
+            <p>
+                My Tours
+            </p>
+
+        </div>
+
+    </div>
+
+    <div class="col-md-4">
+
+        <div class="card shadow text-center p-4">
+
+            <h3>
+                {{ total_bookings }}
+            </h3>
+
+            <p>
+                Total Bookings
+            </p>
+
+        </div>
+
+    </div>
+
+</div>
+
+<div class="card shadow p-4">
+
+    <h3 class="mb-4">
+        Recent Tours
+    </h3>
+
+    <table class="table">
+
+        <thead>
+
+            <tr>
+
+                <th>Title</th>
+                <th>Location</th>
+                <th>Price</th>
+
+            </tr>
+
+        </thead>
+
+        <tbody>
+
+            {% for tour in recent_tours %}
+
+            <tr>
+
+                <td>
+                    {{ tour.title }}
+                </td>
+
+                <td>
+                    {{ tour.location }}
+                </td>
+
+                <td>
+                    ₹{{ tour.price }}
+                </td>
+
+            </tr>
+
+            {% empty %}
+
+            <tr>
+
+                <td colspan="3">
+                    No tours found.
+                </td>
+
+            </tr>
+
+            {% endfor %}
+
+        </tbody>
+
+    </table>
+
+</div>
+
+{% endif %}
+
+{% endblock %}

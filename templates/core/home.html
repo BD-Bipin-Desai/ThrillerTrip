@@ -1,0 +1,66 @@
+{% extends 'base.html' %} {% block content %}
+
+<!-- Hero Section -->
+
+<!-- Hero Section -->
+
+<div class="hero-section text-white rounded shadow-lg p-5 mb-5">
+  <div class="row align-items-center">
+    <div class="col-md-7">
+      <h1 class="display-3 fw-bold mb-4">Discover Your Next Adventure</h1>
+
+      <p class="lead mb-4">
+        Explore amazing destinations, thrilling experiences, and unforgettable
+        journeys with ThrillerTrip.
+      </p>
+
+      <a href="{% url 'tour_list' %}" class="btn btn-warning btn-lg px-4">
+        Explore Tours
+      </a>
+    </div>
+
+    <div class="col-md-5 text-center">
+      <img
+        src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e"
+        class="img-fluid rounded shadow"
+      />
+    </div>
+  </div>
+</div>
+<!-- Latest Tours -->
+
+<h2 class="mb-4">Latest Tours</h2>
+
+<div class="row">
+  {% for tour in tours %}
+
+  <div class="col-md-4 mb-4">
+    <div class="card shadow h-100">
+      {% if tour.image %}
+
+      <img src="{{ tour.image.url }}" class="card-img-top" height="250" />
+
+      {% endif %}
+
+      <div class="card-body">
+        <h4>{{ tour.title }}</h4>
+
+        <p>{{ tour.location }}</p>
+
+        <p>₹{{ tour.price }}</p>
+
+        <a href="{% url 'tour_detail' tour.id %}" class="btn btn-dark">
+          View Details
+        </a>
+      </div>
+    </div>
+  </div>
+
+  {% empty %}
+
+  <p>No tours available.</p>
+
+  {% endfor %}
+</div>
+
+{% endblock %}

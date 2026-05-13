@@ -1,0 +1,112 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2 class="mb-4">
+    My Bookings
+</h2>
+
+<table class="table table-bordered">
+
+    <thead class="table-dark">
+
+        <tr>
+
+            <th>Tour</th>
+            <th>Persons</th>
+            <th>Total Price</th>
+            <th>Status</th>
+            <th>Payment</th>
+            <th>Action</th>
+
+        </tr>
+
+    </thead>
+
+    <tbody>
+
+        {% for booking in bookings %}
+
+        <tr>
+
+            <td>
+                {{ booking.tour.title }}
+            </td>
+
+            <td>
+                {{ booking.persons }}
+            </td>
+
+            <td>
+                ₹{{ booking.total_price }}
+            </td>
+
+            <td>
+                {{ booking.status }}
+            </td>
+
+            <td>
+
+                {% if booking.payment.status == 'SUCCESS' %}
+
+                <span class="badge bg-success">
+
+                    Paid
+
+                </span>
+
+                {% else %}
+
+                <span class="badge bg-warning">
+
+                    Pending
+
+                </span>
+
+                {% endif %}
+
+            </td>
+
+            <td>
+
+                {% if booking.payment.status != 'SUCCESS' %}
+
+                <a href="{% url 'make_payment' booking.id %}" class="btn btn-success btn-sm">
+
+                    Pay Now
+
+                </a>
+
+                {% endif %}
+
+                {% if booking.status != 'CANCELLED' %}
+
+                <a href="{% url 'cancel_booking' booking.id %}" class="btn btn-danger btn-sm">
+
+                    Cancel
+
+                </a>
+
+                {% endif %}
+
+            </td>
+
+        </tr>
+
+        {% empty %}
+
+        <tr>
+
+            <td colspan="6">
+                No bookings found.
+            </td>
+
+        </tr>
+
+        {% endfor %}
+
+    </tbody>
+
+</table>
+
+{% endblock %}

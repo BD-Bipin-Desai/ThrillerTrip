@@ -1,0 +1,65 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="row justify-content-center">
+
+    <div class="col-md-6">
+
+        <div class="card shadow p-4">
+
+            <h2 class="mb-4">
+                Payment Page
+            </h2>
+
+            <p>
+
+                <strong>Tour:</strong>
+
+                {{ booking.tour.title }}
+
+            </p>
+
+            <p>
+
+                <strong>Persons:</strong>
+
+                {{ booking.persons }}
+
+            </p>
+
+            <p>
+
+                <strong>Total Amount:</strong>
+
+                ₹{{ payment.amount }}
+
+            </p>
+
+            <p>
+
+                <strong>Payment ID:</strong>
+
+                {{ payment.payment_id }}
+
+            </p>
+
+            <form method="POST">
+
+                {% csrf_token %}
+
+                <button type="submit" class="btn btn-success">
+
+                    Pay Now
+
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

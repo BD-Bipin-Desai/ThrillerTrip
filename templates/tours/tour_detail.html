@@ -1,0 +1,120 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="card shadow p-4 mb-5">
+
+    {% if tour.image %}
+
+    <img src="{{ tour.image.url }}" class="img-fluid mb-4" height="400">
+
+    {% endif %}
+
+    <h2>
+        {{ tour.title }}
+    </h2>
+
+    <p>
+        <strong>Location:</strong>
+        {{ tour.location }}
+    </p>
+
+    <p>
+        <strong>Price:</strong>
+        ₹{{ tour.price }}
+    </p>
+
+    <p>
+        <strong>Duration:</strong>
+        {{ tour.duration }}
+    </p>
+
+    <p>
+        <strong>Available Seats:</strong>
+        {{ tour.available_seats }}
+    </p>
+
+    <p>
+        {{ tour.description }}
+    </p>
+
+    <p>
+        <strong>Average Rating:</strong>
+        ⭐ {{ average_rating }}/5
+    </p>
+
+    {% if user.is_authenticated and user.profile.role == 'TOURIST' %}
+
+    <a href="{% url 'create_booking' tour.id %}" class="btn btn-primary">
+
+        Book Now
+
+    </a>
+
+    <a href="{% url 'add_review' tour.id %}" class="btn btn-warning">
+
+        Add Review
+
+    </a>
+
+    {% endif %}
+
+    {% if user == tour.operator %}
+
+    <a href="{% url 'edit_tour' tour.id %}" class="btn btn-warning">
+
+        Edit
+
+    </a>
+
+    <a href="{% url 'delete_tour' tour.id %}" class="btn btn-danger">
+
+        Delete
+
+    </a>
+
+    {% endif %}
+
+</div>
+
+<!-- Reviews Section -->
+
+<div class="card shadow p-4">
+
+    <h3 class="mb-4">
+        Reviews
+    </h3>
+
+    {% for review in reviews %}
+
+    <div class="border rounded p-3 mb-3">
+
+        <h5>
+            {{ review.user.username }}
+        </h5>
+
+        <p>
+            ⭐ {{ review.rating }}/5
+        </p>
+
+        <p>
+            {{ review.comment }}
+        </p>
+
+        <small class="text-muted">
+            {{ review.created_at }}
+        </small>
+
+    </div>
+
+    {% empty %}
+
+    <p>
+        No reviews yet.
+    </p>
+
+    {% endfor %}
+
+</div>
+
+{% endblock %}

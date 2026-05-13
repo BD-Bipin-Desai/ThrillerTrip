@@ -1,0 +1,113 @@
+{% extends 'base.html' %} {% block content %}
+
+<div class="container">
+  <div class="row justify-content-center align-items-center">
+    <!-- Left Side -->
+
+    <div class="col-md-5 mb-4">
+      <div class="bg-dark text-white p-5 rounded-4 shadow-lg h-100">
+        <h1 class="fw-bold mb-4">Join ThrillerTrip</h1>
+
+        <p class="lead">
+          Start your adventure journey with exciting tours and destinations.
+        </p>
+
+        <hr class="border-light" />
+
+        <div class="mt-4">
+          <h5>✅ Easy Tour Booking</h5>
+
+          <p>Book tours in a few clicks.</p>
+        </div>
+
+        <div class="mt-4">
+          <h5>✅ Secure Payments</h5>
+
+          <p>Fast and simple payment process.</p>
+        </div>
+
+        <div class="mt-4">
+          <h5>✅ Amazing Destinations</h5>
+
+          <p>Explore unforgettable places.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right Side -->
+
+    <div class="col-md-7">
+      <div class="card border-0 shadow-lg rounded-4">
+        <div class="card-body p-5">
+          <div class="text-center mb-4">
+            <h2 class="fw-bold">Create Account</h2>
+
+            <p class="text-muted">Register to continue</p>
+          </div>
+
+          <form method="POST">
+            {% csrf_token %}
+
+            <!-- Username -->
+
+            <div class="mb-3">
+              <label class="form-label fw-semibold"> Username </label>
+
+              {{ form.username }}
+            </div>
+
+            <!-- Email -->
+
+            <div class="mb-3">
+              <label class="form-label fw-semibold"> Email </label>
+
+              {{ form.email }}
+            </div>
+
+            <!-- Role -->
+
+            <div class="mb-3">
+              <label class="form-label fw-semibold"> Select Role </label>
+
+              {{ form.role }}
+            </div>
+
+            <!-- Password -->
+
+            <div class="mb-3">
+              <label class="form-label fw-semibold"> Password </label>
+
+              {{ form.password1 }}
+            </div>
+
+            <!-- Confirm Password -->
+
+            <div class="mb-4">
+              <label class="form-label fw-semibold"> Confirm Password </label>
+
+              {{ form.password2 }}
+            </div>
+
+            <!-- Submit Button -->
+
+            <button type="submit" class="btn btn-warning w-100 py-3 fw-bold">
+              Create Account
+            </button>
+          </form>
+
+          <div class="text-center mt-4">
+            <p class="mb-0">
+              Already have an account?
+
+              <a href="{% url 'login' %}" class="fw-bold text-decoration-none">
+                Login
+              </a>
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% endblock %}
